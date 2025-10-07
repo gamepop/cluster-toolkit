@@ -107,6 +107,7 @@ SITE_NAME = get_site_name()
 # Application definition
 
 INSTALLED_APPS = [
+    "channels",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -158,6 +159,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "website.wsgi.application"
+ASGI_APPLICATION = "website.asgi.application"
 
 # Database
 # https://docs.djangoproject.com/en/3.1/ref/settings/#databases
@@ -258,7 +260,7 @@ LOGGING = {
         "console": {"level": "WARNING", "class": "logging.StreamHandler"},
         "file": {
             "class": "logging.FileHandler",
-            "filename": BASE_DIR.parents[4] / "run" / "django.log",
+            "filename": BASE_DIR / "logs" / "django.log",
             "formatter": "std",
         },
     },

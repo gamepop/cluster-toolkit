@@ -35,10 +35,12 @@ from .views.filesystems import *
 from .views.gcpfilestore import *
 from .views.grafana import GrafanaProxyView, GrafanaView
 from .views.asyncview import RunningTasksViewSet
+from .views.chat import chat_view
 
 handler403 = "ghpcfe.views.error_pages.custom_error_403"
 
 urlpatterns = [
+    path("chat/", chat_view, name="chat"),
     path("", views.index, name="index"),
     path(
         "document/",
